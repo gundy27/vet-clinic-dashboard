@@ -1,0 +1,25 @@
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  database: data/nh_dashboard.db
+date_range:
+  start_date: '2025-01-01'
+  end_date: '2025-12-30'
+business_rules:
+  followup_window_days: 30
+  client_lifespan_years: 10
+  retention_lookback_months: 3
+files:
+  animals: Animals-2025-12-30-11-09-38.csv
+  contacts: Contacts-2025-12-30-11-11-37.csv
+  appointments: Appointment Status-2025-12-30-11-10-15.csv
+  invoices: Invoice_Credit Summary-2025-12-30-11-12-15.csv
+  receipts: Receipts-2025-12-30-11-12-46.csv
+  pnl_excel: Vet Hospital 10.25.xlsx
+  pnl_sheet_name: Summary P&L
+  pnl_marketing_row: 35
+  pnl_marketing_col: 28
+dashboard:
+  title: Vet Hospital Business Intelligence Dashboard
+  refresh_interval_minutes: 60
+  top_clients_limit: 20
