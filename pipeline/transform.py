@@ -117,6 +117,10 @@ class DataTransformer:
         # Normalize column names
         df.columns = df.columns.str.strip()
         
+        # Normalize contacts column names too (raw inputs may have whitespace)
+        contacts = contacts_df.copy()
+        contacts.columns = contacts.columns.str.strip()
+        
         # Key columns
         df['patient_id'] = df.get('Animal Id', df.get('Animal Code'))
         df['patient_name'] = df.get('Animal Name', '')
@@ -127,7 +131,13 @@ class DataTransformer:
         df['owner_code'] = df.get('Owner Contact Code', '')
         
         # Map to client_id from contacts
-        contact_mapping = contacts_df.set_index('Owner Contact Code')['client_id'].to_dict() if 'Owner Contact Code' in contacts_df.columns else {}
+        # EzyVet exports typically use Contact Code as the stable client identifier.
+        # Animal exports link owners via Owner Contact Code, which matches Contact Code.
+        if 'Contact Code' in contacts.columns:
+            codes = contacts['Contact Code'].astype(str)
+            contact_mapping = dict(zip(codes, codes))
+        else:
+            contact_mapping = {}
         df['client_id'] = df['owner_code'].map(contact_mapping)
         
         # If no mapping found, use owner_code as client_id
@@ -159,6 +169,7 @@ class DataTransformer:
         
         # Normalize column names
         df.columns = df.columns.str.strip()
+        
         
         # Key columns
         df['invoice_id'] = df.get('Invoice', df.get('Number'))
@@ -259,6 +270,7 @@ class DataTransformer:
         
         # Normalize column names
         df.columns = df.columns.str.strip()
+        
         
         # Key columns
         df['receipt_date'] = self.normalize_date(df.get('Date', pd.Series()))
